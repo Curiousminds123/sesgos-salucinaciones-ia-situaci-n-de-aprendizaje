@@ -1,0 +1,105 @@
+.book-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 24px;
+  background: #e4e3dc;
+  border-bottom: 2px solid #111;
+  font: 600 15px "IBM Plex Mono", monospace;
+}
+
+.book-switcher button {
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 2px solid #111;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  cursor: pointer;
+}
+
+.book-switcher button[aria-pressed="true"] {
+  background: #111;
+  color: #fff;
+}
+
+.book-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  align-items: start;
+}
+
+.book-sidebar {
+  position: sticky;
+  top: 78px;
+  max-height: calc(100vh - 90px);
+  overflow: auto;
+  padding: 24px 18px;
+  border-right: 2px solid #111;
+  font: 500 15px/1.5 "IBM Plex Mono", monospace;
+}
+
+.book-sidebar strong {
+  display: block;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.book-sidebar a {
+  display: block;
+  padding: 8px 0;
+  color: #111;
+  text-decoration: none;
+  border-bottom: 1px solid #c9c8c0;
+}
+
+.book-sidebar a:hover,
+.book-sidebar a:focus-visible {
+  color: #b3261e;
+  text-decoration: underline;
+}
+
+.books-content { min-width: 0; }
+.books-content header nav { display: none !important; }
+.books-content section { scroll-margin-top: 85px; }
+.book-teacher-only[hidden], .book-student-only[hidden] { display: none !important; }
+.book-mission { color: #111; font: 20px/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+.book-mission h2 { font: 900 clamp(36px, 5vw, 68px)/1 "Archivo", sans-serif; text-transform: uppercase; }
+.book-mission .mission-box { border: 2px solid #111; background: #fff; padding: 24px; }
+
+@media (max-width: 900px) {
+  .book-layout { display: block; }
+  .book-sidebar { position: static; max-height: none; border-right: 0; border-bottom: 2px solid #111; }
+  .book-sidebar nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .book-sidebar a { padding: 7px 0; }
+}
+
+@media (max-width: 600px) {
+  .books-content h1 { font-size: clamp(36px, 10vw, 60px) !important; }
+  .books-content h2 { font-size: clamp(29px, 8vw, 46px) !important; overflow-wrap: anywhere; }
+  .books-content [style*="repeat(auto-fit,minmax("] {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)) !important;
+  }
+  .books-content [style*="grid-template-columns:150px minmax(0,1fr) 72px"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 55px !important;
+  }
+  .books-content [style*="grid-template-columns:repeat(10,minmax(0,1fr))"] {
+    gap: 2px !important;
+  }
+  .books-content [style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px"] {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .books-content section[id^="sa-"] [role="img"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto !important;
+  }
+  .books-content pre, .books-content strong, .books-content span { overflow-wrap: anywhere; }
+}
+
+@media print {
+  .book-switcher, .book-sidebar { display: none !important; }
+  .book-layout { display: block; }
+}
